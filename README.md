@@ -1,6 +1,6 @@
 # CookingGuide
 
-Il sito si chiama **Mestolo**: https://stebu21.github.io/CookingGuide/
+Sito: https://stebu21.github.io/CookingGuide/
 
 Sito web gratuito per organizzare i pasti: menu della settimana, lista della spesa, ricette guidate con timer,
 idee con ciò che c'è in frigo e una guida di cucina consultabile come una chat. Nome, grafica, testi e ricette sono originali.

@@ -4,7 +4,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-const KEY = 'mestolo-v1', DAYS = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
+const KEY = 'cookingguide-v1', DAYS = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
 const MEALS = { c: 'Colazione', p: 'Pranzo', d: 'Cena' };
 
 /* ---------- dates ---------- */
@@ -367,7 +367,7 @@ const ACT = {
   timer: v => { audio ||= new (self.AudioContext || self.webkitAudioContext)(); audio.resume(); timers.push({ n: cook.i + 1, end: Date.now() + v * 60000 }); drawTimers(); },
   stoptimer: v => { timers.splice(+v, 1); drawTimers(); },
   finish: () => { const id = cook.id, d = iso(new Date()), m = Object.keys(S.plan[d] || {}).find(k => S.plan[d][k].r === id && !S.plan[d][k].done); ck.close(); if (m) change(() => { S.plan[d][m].done = true; }, 'Buon appetito! Segnato come fatto'); else toast('Buon appetito!'); },
-  export: () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' })); a.download = `mestolo-${iso(new Date())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); },
+  export: () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' })); a.download = `cookingguide-${iso(new Date())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); },
 };
 const FORM = {
   extra: () => { const t = draft.extra?.trim(); if (t) { draft.extra = ''; change(() => S.extra.push({ t: t.slice(0, 120), on: false })); } },
@@ -389,7 +389,7 @@ document.addEventListener('change', async e => {
   if (c === 'shop') change(() => { if (t.checked) S.checked[t.dataset.v] = +t.dataset.q; else delete S.checked[t.dataset.v]; });
   if (c === 'extra') change(() => { S.extra[+t.dataset.v].on = t.checked; });
   if (t.id === 'photo' && t.files[0]) { const f = t.files[0]; t.value = ''; scan(f); }
-  if (t.id === 'import' && t.files[0]) { try { const o = JSON.parse(await t.files[0].text()); if (!o?.prefs || !o.plan) throw 0; dlg.close(); change(() => { S = clean(o); }, 'Copia caricata'); } catch { toast('Questo file non è una copia di Mestolo'); } }
+  if (t.id === 'import' && t.files[0]) { try { const o = JSON.parse(await t.files[0].text()); if (!o?.prefs || !o.plan) throw 0; dlg.close(); change(() => { S = clean(o); }, 'Copia caricata'); } catch { toast('Questo file non è una copia di CookingGuide'); } }
 });
 addEventListener('hashchange', () => { render(); scrollTo(0, 0); $('#view').focus({ preventScroll: true }); });
 addEventListener('storage', e => { if (e.key === KEY && e.newValue) { try { S = clean(JSON.parse(e.newValue)); render(); } catch { /* keep the current state */ } } });
